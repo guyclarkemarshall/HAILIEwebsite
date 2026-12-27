@@ -1,0 +1,41 @@
+/* Pages under demos/: housing datasets list and waiting list forecast. Uses the tokens in style.css. */
+.dd-lede { margin-top: var(--space-4); max-width: 68ch; color: var(--color-text-muted); font-size: var(--text-body-lg); }
+.dd-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-4); align-items: end; }
+.dd-controls label { display: block; font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-1); }
+.dd-controls input, .dd-controls select { width: 100%; min-height: 44px; font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid #7F8C97; border-radius: 6px; background: #fff; color: var(--color-text); }
+.dd-controls input:focus-visible, .dd-controls select:focus-visible, .dd-theme summary:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+.dd-status { margin-top: var(--space-4); font-size: var(--text-sm); color: #56636F; }
+.dd-theme { border: 1px solid var(--color-border); border-radius: 10px; margin-bottom: var(--space-3); background: #fff; }
+.dd-theme[hidden], .dd-item[hidden] { display: none; }
+.dd-theme summary { cursor: pointer; padding: var(--space-4) var(--space-5); font-weight: 600; font-size: var(--text-h4); line-height: 1.35; color: var(--color-primary); }
+.dd-count { font-size: var(--text-sm); font-weight: 400; color: #56636F; white-space: nowrap; }
+.dd-item { padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-border); }
+.dd-item h3 { font-size: var(--text-body); line-height: 1.4; }
+.dd-item h3 a { text-decoration: underline; text-underline-offset: 3px; color: var(--color-primary); overflow-wrap: anywhere; }
+.dd-item p { font-size: var(--text-sm); margin-top: var(--space-1); }
+.dd-item .dd-note { color: #56636F; }
+.dd-facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-top: var(--space-2); font-size: var(--text-sm); }
+.dd-facts div { display: flex; gap: var(--space-1); }
+.dd-facts dt { color: #56636F; }
+.dd-ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--space-5); }
+.dd-idea { background: #fff; border: 1px solid var(--color-border); border-radius: 10px; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.dd-idea h3 { font-size: var(--text-h4); color: var(--color-primary); line-height: 1.3; }
+.dd-idea p { font-size: var(--text-sm); line-height: 1.55; }
+.dd-idea ul { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+.dd-idea a, .dd-prose a { text-decoration: underline; text-underline-offset: 3px; color: var(--color-primary); }
+.dd-idea li + li { margin-top: var(--space-2); }
+.dd-skill { font-size: var(--text-xs); font-weight: 600; color: #56636F; }
+.dd-prose { max-width: 70ch; }
+.dd-prose p + p, .dd-prose ul { margin-top: var(--space-4); }
+.dd-prose ul, .dd-prose ol { padding-left: var(--space-5); }
+.dd-prose ul { list-style: disc; }
+.dd-prose ol { list-style: decimal; }
+.dd-prose li + li { margin-top: var(--space-3); }
+.dd-prose h2 { color: var(--color-primary); margin-bottom: var(--space-4); }
+.dd-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 620px; font-variant-numeric: tabular-nums; }
+.dd-table th, .dd-table td { padding: var(--space-3) var(--space-4); text-align: right; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.dd-table th:first-child, .dd-table td:first-child, .dd-left th, .dd-left td { text-align: left; }
+.dd-table thead th { background: var(--color-primary); color: #fff; }
+.dd-table tbody th { font-weight: 600; }
+.dd-after { margin-top: var(--space-5); }
+@media (max-width: 768px) { .dd-controls { grid-template-columns: 1fr; } .dd-theme summary, .dd-item { padding-inline: var(--space-4); } }

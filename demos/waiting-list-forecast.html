@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social housing waiting list forecast | HAILIE</title>
+  <meta name="description" content="A draft forecast of England’s social housing waiting lists by Jack Hogan, built on a HAILIE internship, compared with the count published since.">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hailienetwork.org/demos/waiting-list-forecast.html">
+  <meta property="og:title" content="Social housing waiting list forecast | HAILIE">
+  <meta property="og:description" content="A draft forecast of England’s social housing waiting lists by Jack Hogan, built on a HAILIE internship, compared with the count published since.">
+  <meta property="og:image" content="https://hailienetwork.org/Images/hailie-logo-big.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://hailienetwork.org/demos/waiting-list-forecast.html">
+  <meta name="twitter:title" content="Social housing waiting list forecast | HAILIE">
+  <meta name="twitter:description" content="A draft forecast of England’s social housing waiting lists by Jack Hogan, built on a HAILIE internship, compared with the count published since.">
+  <meta name="twitter:image" content="https://hailienetwork.org/Images/hailie-logo-big.png">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../Images/hailie-logo-small.png">
+  <link rel="apple-touch-icon" href="../Images/hailie-logo-big.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/demos-data.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== NAV ===================== -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="HAILIE home">
+        <img src="../Images/hailie-logo-big.png" alt="HAILIE — Housing AI Leadership and Implementation Exchange">
+        <span class="nav-logo-text sr-only">HAILIE</span>
+      </a>
+      <div class="nav-links" role="list">
+        <a href="../index.html" class="nav-link" data-page="home" role="listitem">Home</a>
+        <a href="../for-leaders.html" class="nav-link" data-page="for-leaders" role="listitem">For Leaders</a>
+        <div class="nav-item has-dropdown" role="listitem">
+          <a href="../resources.html" class="nav-link" data-page="resources">Resources <svg class="nav-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></a>
+          <nav class="nav-dropdown" aria-label="Resources pages">
+            <a href="../resources.html#start-here" class="nav-dropdown-link">Start Here</a>
+            <a href="../resources.html#governance" class="nav-dropdown-link">Governance and Assurance</a>
+            <a href="../resources.html#it-digital-data" class="nav-dropdown-link">IT, Digital and Data</a>
+            <a href="../resources.html#toolkits" class="nav-dropdown-link">AI Toolkits and Templates</a>
+            <a href="../resources.html#tenant-ethics" class="nav-dropdown-link">Tenant Impact and Ethics</a>
+            <a href="../resources.html#use-cases-benefits" class="nav-dropdown-link">Role-Based AI Use Cases</a>
+            <a href="../resources.html#small-providers" class="nav-dropdown-link">Small Provider Resources</a>
+            <a href="../resources.html#events-recordings" class="nav-dropdown-link">Events and Recordings</a>
+            <a href="../resources.html#recommended-reading" class="nav-dropdown-link">Recommended Reading</a>
+          </nav>
+        </div>
+        <a href="../events.html" class="nav-link" data-page="events" role="listitem">Events</a>
+        <a href="../demos.html" class="nav-link" data-page="demos" role="listitem">Demos</a>
+        <a href="../about.html" class="nav-link" data-page="about" role="listitem">About</a>
+        <a href="../share-a-document.html" class="btn btn-secondary nav-btn-share" style="margin-left:8px;">Share your resources</a>
+        <a href="../join.html" class="btn btn-primary" style="margin-left:8px;">Join the Exchange</a>
+      </div>
+      <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+        <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+    <div class="nav-drawer-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="../for-leaders.html" class="nav-link">For Leaders</a>
+      <a href="../resources.html" class="nav-link">Resources</a>
+      <div class="nav-drawer-submenu">
+        <a href="../resources.html#start-here" class="nav-link">Start Here</a>
+        <a href="../resources.html#governance" class="nav-link">Governance and Assurance</a>
+        <a href="../resources.html#it-digital-data" class="nav-link">IT, Digital and Data</a>
+        <a href="../resources.html#toolkits" class="nav-link">AI Toolkits and Templates</a>
+        <a href="../resources.html#tenant-ethics" class="nav-link">Tenant Impact and Ethics</a>
+        <a href="../resources.html#use-cases-benefits" class="nav-link">Role-Based AI Use Cases</a>
+        <a href="../resources.html#small-providers" class="nav-link">Small Provider Resources</a>
+        <a href="../resources.html#events-recordings" class="nav-link">Events and Recordings</a>
+        <a href="../resources.html#recommended-reading" class="nav-link">Recommended Reading</a>
+      </div>
+      <a href="../events.html" class="nav-link">Events</a>
+        <a href="../demos.html" class="nav-link">Demos</a>
+      <a href="../about.html" class="nav-link">About</a>
+    </div>
+    <a href="../share-a-document.html" class="btn btn-secondary" style="width:100%;justify-content:center;margin-bottom:var(--space-3);">Share your resources</a>
+    <a href="../join.html" class="btn btn-primary" style="width:100%;justify-content:center;">Join the Exchange</a>
+  </div>
+
+  <main id="main">
+    <div class="resource-page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg><a href="../demos.html">Demos</a><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg><span aria-current="page">Waiting list forecast</span></nav>
+        <span class="overline">Draft · Student project</span>
+        <h1>Social housing waiting list forecast</h1>
+        <p class="dd-lede">How many households could be on England’s council waiting lists by 2028? Jack Hogan built this forecast on a HAILIE internship in summer 2026, using published data from 1987 to 2025.</p>
+        <div class="btn-group" style="margin-top:var(--space-6);"><a href="waiting-list-forecast/HAILIE_dashboard.html" class="btn btn-primary">Open the dashboard</a><a href="waiting-list-forecast/HAILIE_final_report.html" class="btn btn-secondary">Read the full report</a><a href="https://github.com/jack-hogan-work/hailie-waiting-list-forecast" class="btn btn-secondary" target="_blank" rel="noopener">Data and code</a></div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="new-h">
+      <div class="container">
+        <div class="dd-prose">
+          <h2 id="new-h">New figures have come out since</h2>
+          <p>The forecast uses counts up to 2025. On 26 November 2026 the housing ministry (MHCLG) published the count for March 2026: <strong>1,261,237 households</strong>. Jack’s central forecast for 2026 was 1,348,467, with an 80% range of 1,288,128 to 1,420,408. The published figure is below that range.</p>
+          <p>An 80% range should miss about one time in five, so one miss doesn’t show that the method is wrong. For the regions, 7 of the 9 published counts fell inside their range. The exceptions were North East and North West.</p>
+        </div>
+        <div class="events-table-wrap dd-after" tabindex="0" role="region" aria-label="Forecasts for 2026 compared with the published counts"><table class="dd-table"><thead><tr><th scope="col">Area</th><th scope="col">Central forecast, 2026</th><th scope="col">80% range</th><th scope="col">Published count, 2026</th><th scope="col">Inside the range?</th></tr></thead><tbody><tr><th scope="row">England</th><td>1,348,467</td><td>1,288,128 to 1,420,408</td><td>1,261,237</td><td>No</td></tr><tr><th scope="row">East Midlands</th><td>83,695</td><td>70,499 to 90,994</td><td>79,999</td><td>Yes</td></tr><tr><th scope="row">East of England</th><td>91,871</td><td>80,598 to 99,041</td><td>88,495</td><td>Yes</td></tr><tr><th scope="row">London</th><td>341,009</td><td>330,651 to 364,604</td><td>341,152</td><td>Yes</td></tr><tr><th scope="row">North East</th><td>63,211</td><td>53,905 to 77,180</td><td>51,293</td><td>No</td></tr><tr><th scope="row">North West</th><td>209,887</td><td>193,374 to 229,319</td><td>174,651</td><td>No</td></tr><tr><th scope="row">South East</th><td>117,464</td><td>106,669 to 130,447</td><td>123,371</td><td>Yes</td></tr><tr><th scope="row">South West</th><td>134,446</td><td>119,661 to 146,997</td><td>128,662</td><td>Yes</td></tr><tr><th scope="row">West Midlands</th><td>127,179</td><td>111,826 to 141,007</td><td>115,884</td><td>Yes</td></tr><tr><th scope="row">Yorkshire and The Humber</th><td>172,536</td><td>155,411 to 195,148</td><td>157,730</td><td>Yes</td></tr></tbody></table></div>
+        <p class="dd-status">Households on council housing registers. Sources: Jack Hogan’s forecast, 5 September 2026; <a href="https://www.gov.uk/government/statistical-data-sets/live-tables-on-rents-lettings-and-tenancies" target="_blank" rel="noopener">MHCLG Live Table 600</a>, updated 26 November 2026. <a href="data/waiting-list-forecast-check-2026.csv" download>Download this table (CSV)</a></p>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="made-h">
+      <div class="container"><div class="dd-prose">
+        <h2 id="made-h">How it was made</h2>
+        <ul>
+          <li><strong>One published source.</strong> MHCLG Live Table 600 counts the households on council housing registers each year.</li>
+          <li><strong>Seven methods, tested on the past.</strong> Jack hid later years from each method, forecast them, and compared the results with what happened. He then picked the method with the smallest average error, separately for England and for each region.</li>
+          <li><strong>Doubt is part of the answer.</strong> He found no clear evidence that the national list would rise or fall. For five years ahead, assuming no change did best.</li>
+        </ul>
+        <p style="margin-top:var(--space-5);"><strong>Read it with care.</strong> This is a draft and hasn’t been updated with the 2026 count. A waiting list isn’t a full measure of need: some households are on more than one list, and lists shrink when councils review them.</p>
+        <p>The dashboard and report are Jack’s own files. We’ve only added a strip at the top of each, with a link back here. There’s also a <a href="https://github.com/jack-hogan-work/hailie-waiting-list-forecast/blob/main/outputs/pdf/HAILIE_social_housing_waiting_list_briefing.pdf" target="_blank" rel="noopener">five-page briefing (PDF)</a>.</p>
+        <p>Want to take it further, or try your own project? See the <a href="housing-datasets.html#projects">student project ideas</a>.</p>
+      </div></div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">
+            <img src="../Images/hailie-logo-small.png" alt="HAILIE">
+            <span class="footer-logo-text">HAILIE</span>
+          </a>
+          <p class="footer-description">Housing AI Leadership &amp; Implementation Exchange — independent, vendor-neutral, built for housing.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../for-leaders.html">For Leaders</a></li>
+            <li><a href="../resources.html">Resources</a></li>
+            <li><a href="../events.html">Events</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../join.html">Join</a></li>
+            <li><a href="../share-a-document.html">Share a document</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4 style="font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:var(--space-4);">Contact</h4>
+          <p>Questions or contributions:<br><a href="mailto:hello@hailienetwork.org">hello@hailienetwork.org</a></p>
+          <p style="margin-top:var(--space-4);">Follow us on LinkedIn: <a href="https://www.linkedin.com/company/hailie-housing-ai/" target="_blank" rel="noopener">Hailie Housing AI</a></p>
+          <p style="margin-top:var(--space-2);">Website: <a href="https://hailienetwork.org/" target="_blank" rel="noopener">hailienetwork.org</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-tagline">Independent. Not-for-Profit. Built for housing.</p>
+        <p class="footer-legal">&copy; 2026 HAILIE. Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.5);">CC BY-SA 4.0</a> · <a href="../privacy.html" style="color:rgba(255,255,255,0.5);">Privacy Notice</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
